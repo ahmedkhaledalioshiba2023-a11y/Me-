@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<title>إلى فطوم ❤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#522238;
+  --muted:#83536b;
+  --rose:#b32d5d;
+  --rose-deep:#8e1e48;
+  --blush:#fff3f7;
+  --card-bg:rgba(255,253,254,.92);
+  --shadow-soft:0 24px 65px rgba(145,35,75,.14);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  padding:22px 14px;
+  display:grid;
+  place-items:center;
+  overflow-x:hidden;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 14%,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 34%),
+    radial-gradient(circle at 88% 82%,rgba(255,214,229,.7) 0,rgba(255,214,229,0) 42%),
+    linear-gradient(145deg,#fff6f8 0%,#ffe5ef 55%,#f9d5e4 100%);
+  font-family:'Cairo',sans-serif;
+}
+.card{
+  width:min(100%,490px);
+  padding:26px 20px 24px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:30px;
+  background:var(--card-bg);
+  box-shadow:var(--shadow-soft),inset 0 1px 0 rgba(255,255,255,.95);
+  position:relative;
+  z-index:2;
+  backdrop-filter:blur(12px);
+}
+.screen{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:13px;
+  animation:appear .7s cubic-bezier(.22,1,.36,1) both;
+}
+.hidden{display:none!important}
+@keyframes appear{
+  from{opacity:0;transform:translateY(14px) scale(.99)}
+  to{opacity:1;transform:none}
+}
+h1,h2{color:var(--rose);margin:0;font-weight:800;letter-spacing:-.2px}
+h1{font-size:28px}
+h2{font-size:24px}
+.intro{color:var(--muted);font-weight:600;margin:0;line-height:1.7}
+.gift{
+  font-size:58px;
+  line-height:1;
+  filter:drop-shadow(0 10px 16px rgba(217,91,139,.22));
+  animation:heartbeat 2s ease-in-out infinite;
+}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+}
+button{font:inherit;cursor:pointer;transition:transform .2s ease,box-shadow .25s ease,background .25s ease}
+button:active{transform:scale(.97)}
+.primary{
+  border:0;
+  border-radius:40px;
+  padding:12px 28px;
+  color:#fff;
+  font-weight:800;
+  background:linear-gradient(125deg,#c4356b,#ed6e98);
+  box-shadow:0 10px 24px rgba(204,58,113,.32);
+}
+.primary:hover{transform:translateY(-2px);box-shadow:0 13px 28px rgba(204,58,113,.38)}
+.codebox{
+  width:100%;
+  padding:14px;
+  border:1px dashed #e6a8c0;
+  border-radius:20px;
+  background:rgba(255,246,250,.85);
+  display:grid;
+  gap:9px;
+}
+.codebox strong{color:var(--rose-deep);font-size:14px}
+.code-hint{font-size:13.5px;color:var(--ink)}
+.code-row{display:flex;gap:8px}
+.code-row input{
+  min-width:0;
+  flex:1;
+  border:1px solid #e3b0c4;
+  border-radius:13px;
+  padding:10px 12px;
+  text-align:center;
+  font:inherit;
+  color:var(--ink);
+  background:#fff;
+  outline:none;
+}
+.code-row input:focus{border-color:#c83c72;box-shadow:0 0 0 3px rgba(200,60,114,.12)}
+.small{
+  border:0;
+  border-radius:13px;
+  padding:9px 18px;
+  background:var(--rose);
+  color:#fff;
+  font-weight:800;
+}
+.small:hover{background:var(--rose-deep)}
+.feedback{font-size:12.5px;font-weight:700;color:#b83265;min-height:19px}
+.note{font-size:12px;color:#8e6479;margin:0}
+
+/* بوكيه الورد الاحترافي */
+.bouquet-stage{
+  width:280px;
+  height:245px;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+.bouquet-glow{
+  position:absolute;
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,158,194,.34) 0%,rgba(255,158,194,0) 72%);
+  pointer-events:none;
+}
+.bouquet{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-origin:50% 88%;
+}
+.bouquet.sway{animation:sway 4.4s ease-in-out infinite}
+@keyframes sway{
+  0%,100%{transform:rotate(0deg)}
+  35%{transform:rotate(2deg)}
+  70%{transform:rotate(-1.8deg)}
+}
+.bouquet-part{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  transform:translateY(22px) scale(.86);
+  transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.2,1,.3,1);
+  pointer-events:none;
+}
+.bouquet-part.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+.bloom{
+  transform-origin:center;
+  transform-box:fill-box;
+}
+.bouquet-part.show .bloom{
+  animation:blossomPop .75s cubic-bezier(.2,1.25,.3,1) both;
+}
+@keyframes blossomPop{
+  0%{transform:scale(.4) rotate(-8deg)}
+  100%{transform:scale(1) rotate(0deg)}
+}
+.ribbon-badge{
+  position:absolute;
+  bottom:8px;
+  left:50%;
+  transform:translate(-50%,10px) scale(.85);
+  opacity:0;
+  background:linear-gradient(135deg,#d84b7e,#9a2451);
+  color:#fff;
+  padding:5px 16px;
+  border-radius:30px;
+  font-size:12.5px;
+  font-weight:800;
+  white-space:nowrap;
+  box-shadow:0 6px 16px rgba(154,36,81,.28);
+  transition:opacity .55s ease,transform .65s cubic-bezier(.2,1,.3,1);
+  z-index:4;
+}
+.ribbon-badge.show{
+  opacity:1;
+  transform:translate(-50%,0) scale(1);
+}
+
+.status{font-size:13px;color:var(--rose);font-weight:700;min-height:20px}
+.sub{
+  background:var(--blush);
+  border:1px solid #f2c4d6;
+  border-radius:30px;
+  padding:6px 16px;
+  color:#b53f6e;
+  font-weight:700;
+  font-size:13.5px;
+}
+.hint{font-size:13px;color:#845c72;margin:0}
+.envelope-wrap{
+  padding:6px 0 0;
+  display:grid;
+  justify-items:center;
+  gap:8px;
+  width:100%;
+}
+.envelope-button{
+  position:relative;
+  width:min(266px,78vw);
+  height:164px;
+  border:0;
+  background:transparent;
+  padding:0;
+  perspective:900px;
+  filter:drop-shadow(0 12px 16px rgba(169,52,90,.2));
+}
+.envelope-button:hover{transform:translateY(-3px)}
+.env-back{position:absolute;inset:10px 0 0;background:#e59eb5;border-radius:14px}
+.env-paper{
+  position:absolute;
+  left:8%;
+  right:8%;
+  top:2px;
+  height:130px;
+  border-radius:10px;
+  background:#fffdf9;
+  box-shadow:0 3px 10px rgba(139,53,82,.14);
+  transition:transform .8s cubic-bezier(.2,.8,.2,1);
+  display:grid;
+  place-items:start center;
+  padding-top:16px;
+  color:var(--rose);
+  font-size:13px;
+  font-weight:800;
+}
+.env-front{
+  position:absolute;
+  inset:10px 0 0;
+  background:linear-gradient(150deg,#f6c0d0,#e584a3);
+  clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+  border-radius:0 0 14px 14px;
+}
+.env-flap{
+  position:absolute;
+  left:0;
+  right:0;
+  top:10px;
+  height:92px;
+  background:linear-gradient(150deg,#f3b2c6,#d77092);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;
+  transition:transform .68s ease;
+  z-index:3;
+}
+.env-heart{
+  position:absolute;
+  z-index:4;
+  left:50%;
+  top:72px;
+  transform:translateX(-50%);
+  font-size:26px;
+  transition:.38s ease;
+}
+.envelope-button.opening .env-flap{transform:rotateX(180deg)}
+.envelope-button.opening .env-paper{transform:translateY(-68px)}
+.envelope-button.opening .env-heart{opacity:0;transform:translateX(-50%) scale(.5)}
+.envelope-label{font-weight:800;color:var(--rose);font-size:14.5px}
+.letter-hint{font-size:12px;color:#8e6479}
+.replay{
+  border:1px solid #e7b0c4;
+  border-radius:14px;
+  padding:9px 16px;
+  background:#fff5f9;
+  color:var(--rose);
+  font-weight:800;
+  font-size:13px;
+}
+.replay:hover{background:#ffe9f2}
+
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:rgba(44,15,30,.66);
+  backdrop-filter:blur(7px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+.modal.open{display:flex}
+.paper{
+  position:relative;
+  width:min(100%,440px);
+  max-height:85vh;
+  overflow:auto;
+  background:#fffdf9;
+  border:1px solid #ecd6bc;
+  border-radius:22px;
+  padding:38px 24px 26px;
+  box-shadow:0 26px 70px rgba(0,0,0,.3);
+  text-align:center;
+  animation:paperIn .6s cubic-bezier(.2,.8,.2,1) both;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 34px,rgba(233,215,199,.42) 35px);
+}
+@keyframes paperIn{
+  from{opacity:0;transform:translateY(42px) rotate(-2deg) scale(.92)}
+  to{opacity:1;transform:none}
+}
+.paper h3{color:var(--rose);font-size:22px;margin:0 0 14px;font-weight:800}
+.paper p{font-size:15px;line-height:2.1;font-weight:700;color:#523343;margin:0 0 16px}
+.paper .sign{color:var(--rose);border-top:1px dashed #deb8c6;padding-top:12px;font-size:14px}
+.pin{position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:24px}
+.close{
+  background:var(--rose);
+  color:#fff;
+  border:0;
+  border-radius:30px;
+  padding:9px 26px;
+  font-weight:800;
+}
+.close:hover{background:var(--rose-deep)}
+.floating{
+  position:fixed;
+  bottom:-40px;
+  pointer-events:none;
+  animation:rise linear forwards;
+  z-index:1;
+}
+@keyframes rise{
+  15%{opacity:.75}
+  100%{transform:translateY(-110vh) rotate(320deg);opacity:0}
+}
+@media(max-width:380px){
+  .card{padding:22px 14px}
+  .code-row{flex-direction:column}
+  .bouquet-stage{width:250px;height:220px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<main class="card">
+  <section id="intro" class="screen">
+    <div class="gift">💌</div>
+    <h1>إلى فطوم ❤</h1>
+    <p class="intro">بوكيه ورد ناعم ورسالة صغيرة معمولة مخصوص عشانك 🌷</p>
+    <button class="primary" onclick="openSurprise()">ابدئي المفاجأة 💗</button>
+    <div class="codebox">
+      <strong>🔐 كلمة صغيرة قبل المفاجأة</strong>
+      <div class="code-hint">الكود هو <b>فطوم</b></div>
+      <div class="code-row">
+        <input id="secret" placeholder="اكتبي الكود هنا" aria-label="كود المفاجأة">
+        <button class="small" onclick="verifyCode()">افتحي</button>
+      </div>
+      <div id="feedback" class="feedback"></div>
+    </div>
+    <p class="note">خدي نفس كده واستعدي لحاجة لطيفة ❤</p>
+  </section>
+
+  <section id="surprise" class="screen hidden">
+    <div class="bouquet-stage">
+      <div class="bouquet-glow"></div>
+      <div id="bouquet" class="bouquet">
+        <svg class="bouquet-part" data-step="0" viewBox="0 0 280 245" aria-hidden="true">
+          <defs>
+            <linearGradient id="wrapBack" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f7dce6"/>
+              <stop offset="100%" stop-color="#e5b4c7"/>
+            </linearGradient>
+            <linearGradient id="wrapFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff4f8"/>
+              <stop offset="55%" stop-color="#f5cadb"/>
+              <stop offset="100%" stop-color="#e3a7bf"/>
+            </linearGradient>
+            <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#69b578"/>
+              <stop offset="100%" stop-color="#357a48"/>
+            </linearGradient>
+          </defs>
+          <!-- ورق التغليف الخلفي والسيقان -->
+          <polygon points="140,48 76,132 140,222 204,132" fill="url(#wrapBack)" opacity=".92"/>
+          <g stroke="#3e8952" stroke-width="4.5" stroke-linecap="round" fill="none">
+            <path d="M140,185 Q102,135 84,88"/>
+            <path d="M140,185 Q116,128 112,68"/>
+            <path d="M140,185 Q140,125 140,58"/>
+            <path d="M140,185 Q164,128 168,70"/>
+            <path d="M140,185 Q178,135 196,92"/>
+          </g>
+          <!-- أوراق خضراء طبيعية -->
+          <path d="M88,118 C64,102 64,78 92,86 C96,98 94,109 88,118 Z" fill="url(#leafGrad)"/>
+          <path d="M192,118 C216,102 216,78 188,86 C184,98 186,109 192,118 Z" fill="url(#leafGrad)"/>
+          <path d="M112,135 C86,128 80,108 106,110 C112,118 114,127 112,135 Z" fill="#4f9b61"/>
+          <path d="M168,135 C194,128 200,108 174,110 C168,118 166,127 168,135 Z" fill="#4f9b61"/>
+          <!-- جيب التغليف الأمامي -->
+          <polygon points="84,126 140,224 196,126 164,148 140,136 116,148" fill="url(#wrapFront)" stroke="#e9bdd0" stroke-width="1.5"/>
+          <!-- شريط الساتان والفيونكة -->
+          <path d="M114,174 Q140,184 166,174" stroke="#b92d60" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path d="M140,178 C124,165 112,172 122,184 C128,190 136,184 140,178 Z" fill="#cf3d72"/>
+          <path d="M140,178 C156,165 168,172 158,184 C152,190 144,184 140,178 Z" fill="#cf3d72"/>
+          <circle cx="140" cy="178" r="5" fill="#9c1f4d"/>
+        </svg>
+
+        <!-- الوردات بتتجمع واحدة واحدة -->
+        <svg class="bouquet-part" data-step="1" viewBox="0 0 280 245" aria-hidden="true">
+          <g class="bloom" transform="translate(84,84)">
+            <circle cx="0" cy="0" r="21" fill="#e95788"/>
+            <path d="M-16,-4 C-18,-20 6,-24 12,-9 C18,3 4,16 -9,12 C-17,9 -17,1 -16,-4 Z" fill="#f47ca4"/>
+            <path d="M-8,-10 C-6,-18 9,-16 10,-4 C11,6 -1,11 -8,5 C-12,1 -10,-6 -8,-10 Z" fill="#c92b62" opacity=".75"/>
+          </g>
+        </svg>
+
+        <svg class="bouquet-part" data-step="2" viewBox="0 0 280 245" aria-hidden="true">
+          <g class="bloom" transform="translate(196,88)">
+            <circle cx="0" cy="0" r="20" fill="#e64b7e"/>
+            <path d="M-15,-5 C-16,-20 7,-23 12,-9 C17,4 3,16 -9,11 C-16,8 -16,0 -15,-5 Z" fill="#f683a9"/>
+            <path d="M-7,-9 C-5,-17 8,-15 9,-4 C10,5 -1,10 -7,5 C-11,1 -9,-5 -7,-9 Z" fill="#c2255b" opacity=".75"/>
+          </g>
+        </svg>
+
+        <svg class="bouquet-part" data-step="3" viewBox="0 0 280 245" aria-hidden="true">
+          <g class="bloom" transform="translate(110,62)">
+            <path d="M0,-22 C13,-14 15,8 0,19 C-15,8 -13,-14 0,-22 Z" fill="#ff85ad"/>
+            <path d="M-10,-14 C-16,-2 -11,13 0,19 C-5,7 -5,-6 -10,-14 Z" fill="#f26191"/>
+            <path d="M10,-14 C16,-2 11,13 0,19 C5,7 5,-6 10,-14 Z" fill="#ffa3c2"/>
+          </g>
+        </svg>
+
+        <svg class="bouquet-part" data-step="4" viewBox="0 0 280 245" aria-hidden="true">
+          <g class="bloom" transform="translate(170,64)">
+            <path d="M0,-22 C13,-14 15,8 0,19 C-15,8 -13,-14 0,-22 Z" fill="#ff7aa6"/>
+            <path d="M-10,-14 C-16,-2 -11,13 0,19 C-5,7 -5,-6 -10,-14 Z" fill="#ea5385"/>
+            <path d="M10,-14 C16,-2 11,13 0,19 C5,7 5,-6 10,-14 Z" fill="#ff9ec0"/>
+          </g>
+        </svg>
+
+        <svg class="bouquet-part" data-step="5" viewBox="0 0 280 245" aria-hidden="true">
+          <g class="bloom" transform="translate(140,52)">
+            <circle cx="0" cy="0" r="23" fill="#d9386f"/>
+            <path d="M-17,-5 C-18,-22 7,-25 13,-10 C19,4 4,18 -10,12 C-18,9 -18,0 -17,-5 Z" fill="#f578a1"/>
+            <path d="M-8,-11 C-5,-20 10,-17 11,-4 C12,7 -1,12 -8,5 C-13,1 -10,-6 -8,-11 Z" fill="#b51f52" opacity=".8"/>
+          </g>
+        </svg>
+
+        <svg class="bouquet-part" data-step="6" viewBox="0 0 280 245" aria-hidden="true">
+          <g class="bloom" transform="translate(122,102)">
+            <circle cx="0" cy="-9" r="9" fill="#fff0f5"/>
+            <circle cx="9" cy="-2" r="9" fill="#ffe2ec"/>
+            <circle cx="6" cy="9" r="9" fill="#ffd4e3"/>
+            <circle cx="-6" cy="9" r="9" fill="#ffe2ec"/>
+            <circle cx="-9" cy="-2" r="9" fill="#fff0f5"/>
+            <circle cx="0" cy="1" r="6" fill="#f7b733"/>
+          </g>
+        </svg>
+
+        <svg class="bouquet-part" data-step="7" viewBox="0 0 280 245" aria-hidden="true">
+          <g class="bloom" transform="translate(158,104)">
+            <circle cx="0" cy="-9" r="9" fill="#ffe4ed"/>
+            <circle cx="9" cy="-2" r="9" fill="#ffd3e2"/>
+            <circle cx="6" cy="9" r="9" fill="#ffc2d8"/>
+            <circle cx="-6" cy="9" r="9" fill="#ffd3e2"/>
+            <circle cx="-9" cy="-2" r="9" fill="#ffe4ed"/>
+            <circle cx="0" cy="1" r="6" fill="#f7b733"/>
+          </g>
+        </svg>
+
+        <div id="ribbon" class="ribbon-badge">بوكيه فطوم 💐</div>
+      </div>
+    </div>
+
+    <div id="status" class="status">بنجمّعلك الورد واحدة واحدة… 🌷</div>
+    <h2>يا فطوم ❤</h2>
+    <div class="sub">كل وردة هنا وراها حكاية حلوة</div>
+    <p class="hint">والرسالة مستنياكي جوه الظرف… اضغطي عليه 💌</p>
+
+    <div class="envelope-wrap">
+      <button id="envelope" class="envelope-button" onclick="openLetter()" aria-label="افتحي الظرف واقرئي الرسالة">
+        <span class="env-back"></span>
+        <span class="env-paper">رسالة صغيرة من القلب 💗</span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-heart">❤</span>
+      </button>
+      <div class="envelope-label">افتحي الظرف يا فطوم</div>
+      <div class="letter-hint">اضغطي على الظرف عشان تشوفي رسالتك ✨</div>
+    </div>
+
+    <button class="replay" onclick="assembleBouquet()">خلّي الورد يتجمع من الأول 🌷</button>
+    <div class="note">اتعملت بكل حب عشانك ❤</div>
+  </section>
+</main>
+
+<div id="letterModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="paperTitle" onclick="backdropClose(event)">
+  <div class="paper">
+    <div class="pin">💗</div>
+    <h3 id="paperTitle">لفطوم… من قلبي ❤</h3>
+    <p>يا فطوم، لو كان ينفع أقدملك بوكيه ورد حقيقي دلوقتي فهيكون قليل على جمال حضورك في حياتي؛ علشان كده عملتلك بوكيه ورد من كلام وقلوب ينفتح قدامك ويفكرك إن كل وردة فيه هي يوم حلو عشته معاكي، أو ضحكة منك خلت الدنيا أهدى وأجمل. ريحة الورد ممكن تروح مع الوقت، بس وجودك في يومي هو اللي بيسيب أثر ما بيتنسيش.</p>
+    <p class="sign">كل وردة في البوكيه دي بتقولك إن وجودك جميل ❤🌹</p>
+    <button class="close" onclick="closeLetter()">اقفلي الجواب</button>
+  </div>
+</div>
+
+<script>
+let bouquetTimers=[];
+function clearBouquetTimers(){
+  bouquetTimers.forEach(id=>clearTimeout(id));
+  bouquetTimers=[];
+}
+function openSurprise(){
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('surprise').classList.remove('hidden');
+  assembleBouquet();
+}
+function verifyCode(){
+  const raw=document.getElementById('secret').value.trim().replace(/\s+/g,'');
+  const v=raw.replace(/[ًٌٍَُِّْـ]/g,'');
+  if(v==='فطوم'||v==='فطومة'){
+    document.getElementById('feedback').textContent='الكود صح يا فطوم ❤';
+    openSurprise();
+  }else{
+    document.getElementById('feedback').textContent='جربي تاني يا فطوم 🌷';
+  }
+}
+document.getElementById('secret').addEventListener('keydown',e=>{
+  if(e.key==='Enter')verifyCode();
+});
+function assembleBouquet(){
+  clearBouquetTimers();
+  const parts=[...document.querySelectorAll('.bouquet-part')].sort((a,b)=>Number(a.dataset.step)-Number(b.dataset.step));
+  const rib=document.getElementById('ribbon');
+  const bouquet=document.getElementById('bouquet');
+  const status=document.getElementById('status');
+
+  parts.forEach(p=>p.classList.remove('show'));
+  rib.classList.remove('show');
+  bouquet.classList.remove('sway');
+  status.textContent='استني… الورد بيتجمع واحدة واحدة 🌷';
+
+  parts.forEach((part,idx)=>{
+    const t=setTimeout(()=>{
+      part.classList.add('show');
+      if(idx===parts.length-1){
+        const t2=setTimeout(()=>{
+          rib.classList.add('show');
+          bouquet.classList.add('sway');
+          status.textContent='اتجمع مخصوص عشان فطوم 💐';
+        },420);
+        bouquetTimers.push(t2);
+      }
+    },idx*340);
+    bouquetTimers.push(t);
+  });
+}
+function openLetter(){
+  const env=document.getElementById('envelope');
+  env.classList.add('opening');
+  setTimeout(()=>document.getElementById('letterModal').classList.add('open'),460);
+}
+function closeLetter(){
+  document.getElementById('letterModal').classList.remove('open');
+  document.getElementById('envelope').classList.remove('opening');
+}
+function backdropClose(e){
+  if(e.target.id==='letterModal')closeLetter();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeLetter();
+});
+setInterval(()=>{
+  const icons=['🌸','💗','✨','🌷','💕'];
+  const el=document.createElement('span');
+  el.className='floating';
+  el.textContent=icons[Math.floor(Math.random()*icons.length)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.fontSize=(16+Math.random()*14)+'px';
+  el.style.animationDuration=(7+Math.random()*5)+'s';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),12500);
+},1100);
+</script>
+</body>
+</html>
